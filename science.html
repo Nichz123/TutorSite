@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6th Grade Science Review</title>
+<meta name="claude:search" content="A study app for a 6th grade science semester exam. Students review spaced-repetition flashcards, take multiple-choice practice quizzes by unit, and track mastery. Looks like a lab notebook on graph paper with cobalt and highlighter-yellow index cards. Similar to Anki or Quizlet. A home button returns to the study hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly coach for an 11-year-old, encouraging but focused
+   IDEA: a lab notebook on graph paper with index cards clipped on
+   PICTURE: the big flashcard / question card itself, front and center
+   COLOUR and TYPE: cobalt field, highlighter yellow cards, coral accent; Fredoka titles, Lexend body
+   LAYOUT: cobalt header band with tabs, then the working card, then controls */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8ff,#0d1330);--grid:light-dark(#dfe6ff,#18214a);--ink:light-dark(#141a33,#eef1ff);--mute:light-dark(#525a7a,#a9b1d6);--cob:#1f4fd8;--cobd:light-dark(#163aa3,#3a66ee);--card:light-dark(#fff,#18204a);--hl:#ffd23f;--hls:light-dark(#fff4c2,#3a3410);--cor:#ff6b4a;--ok:#1f9d6a;--line:light-dark(#d4daf0,#2a3466)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-color:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Lexend,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;color:inherit}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--cob);color:#fff;padding:22px 0 0}
+header .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+header h1{font-size:clamp(28px,5vw,40px)}
+header p{margin:4px 0 0;color:#cdd9ff;font-size:15px}
+.streak{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+header .home{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:600;margin:-8px 0 12px}
+header .home:hover{background:rgba(255,255,255,.26)}
+header .home:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+@media(max-width:520px){header .home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+nav button{background:transparent;color:#dfe7ff;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:600;flex:none}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="home" href="hub.html" title="Back to Study hub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Study hub</span></a>
+    <div class="top">
+      <div><h1>Science semester review</h1><p>Built from your class review key · Units 0 to 4</p></div>
+      <div class="streak" id="streak">Let's study</div>
+    </div>
+    <nav role="tablist">
+      <button role="tab" data-tab="cards" aria-selected="true">Flashcards</button>
+      <button role="tab" data-tab="quiz" aria-selected="false">Practice quiz</button>
+      <button role="tab" data-tab="prog" aria-selected="false">My progress</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.units{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+</style>
+<main class="wrap">
+  <div class="units" id="units"></div>
+  <p class="hint" id="unitHint">Pick the units you want, or study them all.</p>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.scene{perspective:1400px;min-height:300px}
+.fc{position:relative;width:100%;min-height:300px;transform-style:preserve-3d;transition:transform .45s ease;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:28px clamp(18px,4vw,40px);display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 0 var(--line),0 14px 30px -18px rgba(20,30,80,.45)}
+.front{background:var(--hl);color:#1d1a05;background-image:repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px)}
+.back{background:var(--card);transform:rotateY(180deg);border:2px solid var(--line)}
+.tag{font-size:13px;font-weight:600;opacity:.7;margin-bottom:10px}
+.face h2{font-size:clamp(24px,4.2vw,34px)}
+.back p{margin:0;font-size:clamp(17px,2.4vw,20px)}
+.tap{position:absolute;bottom:14px;right:18px;font-size:13px;opacity:.6}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.rate button{font-weight:600;color:#fff}
+.r1{background:var(--cor)}.r2{background:#e0a100;color:#1d1a05!important}.r3{background:var(--ok)}
+.flipb{width:100%;margin-top:16px;background:var(--cob);color:#fff;font-weight:600}
+.done{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:32px;text-align:center}
+.done h2{font-size:30px;margin-bottom:8px}
+.done button{background:var(--cob);color:#fff;font-weight:600;margin:6px}
+.ghost{background:transparent!important;color:var(--cob)!important;border:2px solid var(--cob)!important}
+.keys{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+@media(max-width:600px){.rate button{padding:10px 6px;font-size:14px}.keys{display:none}}
+</style>
+  <section id="cards">
+    <div class="bar"><span id="cardCount"></span><span id="boxInfo"></span></div>
+    <div id="cardArea"></div>
+    <p class="keys">Keys: Space to flip · 1 Didn't know · 2 Kinda · 3 Got it</p>
+  </section>
+
+<style>
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px clamp(18px,4vw,36px);box-shadow:0 14px 30px -18px rgba(20,30,80,.45)}
+.qcard h2{font-size:clamp(21px,3.4vw,27px);margin:6px 0 18px;font-family:Lexend,sans-serif;font-weight:600;line-height:1.3}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--hls);display:grid;place-items:center;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--cob)}
+.opt.right{border-color:var(--ok);background:light-dark(#e3f7ee,#123526)}
+.opt.wrong{border-color:var(--cor);background:light-dark(#ffe9e4,#3d1c16)}
+.opt:disabled{cursor:default}
+.explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--hls);font-size:15px}
+.next{margin-top:16px;width:100%;background:var(--cob);color:#fff;font-weight:600}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.meter i{display:block;height:100%;background:var(--cob);transition:width .3s}
+.setup{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.setup button{background:var(--cob);color:#fff;font-weight:600}
+.miss{text-align:left;margin-top:18px}
+.miss div{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.miss small{color:var(--ok);font-weight:600}
+</style>
+  <section id="quiz" class="hide">
+    <div id="quizArea"></div>
+  </section>
+
+<style>
+.prow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow .tr{height:16px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.prow .tr i{display:block;height:100%}
+.prow span:last-child{text-align:right;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px}
+.box h2{font-size:24px;margin-bottom:6px}
+.box p{color:var(--mute);margin:0 0 6px;font-size:15px}
+.reset{background:transparent;color:var(--cor);border:2px solid var(--cor);font-weight:600;margin-top:10px}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) 3em}.prow .tr{grid-column:1/-1;order:3}}
+</style>
+  <section id="prog" class="hide">
+    <div class="box">
+      <h2>Card mastery by unit</h2>
+      <p>Cards move up a box each time you get them right and come back less often. Box 5 means mastered.</p>
+      <div class="legend"><span><i style="background:var(--cor)"></i>New or missed</span><span><i style="background:var(--hl)"></i>Learning</span><span><i style="background:var(--ok)"></i>Mastered</span></div>
+      <div id="progRows"></div>
+    </div>
+    <div class="box">
+      <h2>Quiz scores</h2>
+      <div id="quizHist"></div>
+    </div>
+    <div class="box">
+      <h2>How this works</h2>
+      <p><b>Spaced repetition:</b> cards you miss come back in a few minutes; cards you know come back in 1, 2, 4, then 8 days. Studying a little every day beats cramming.</p>
+      <p><b>Retrieval practice:</b> try to answer out loud before you flip. The struggle to remember is what makes it stick.</p>
+      <p><b>Mix it up:</b> quizzes shuffle all the units together, just like the real exam.</p>
+      <button class="reset" id="reset">Reset all progress</button>
+      <span id="resetAsk" class="hide"> Sure? <button class="reset" id="resetYes">Yes, reset</button></span>
+    </div>
+  </section>
+</main>
+<div style="height:40px"></div>
+
+<script>
+{
+const UNITS=["Science basics","Force","Energy & waves","Matter","Sun, Earth & Moon"];
+const CARDS=[
+[0,"What is a variable?","Anything in an experiment that can be changed and might affect the outcome."],
+[0,"Independent variable (IV)","The variable the experimenter changes on purpose to see if it causes a change. Tip: \"I\" change it."],
+[0,"Dependent variable (DV)","The variable you observe or measure to see if the independent variable caused a change. It depends on the IV."],
+[0,"Constant (controlled variable)","Things that could change but are kept the same so the test is fair."],
+[0,"Control group","The group that is not changed, so you can compare the experiment to it."],
+[0,"Laundry soap test: what is the IV and DV?","IV: the type of laundry soap you change. DV: how much stain is left."],
+[0,"What does CER stand for?","Claim, Evidence, Reasoning: a scientific conclusion based on evidence."],
+[1,"Normal force","A force that pushes at 90° (perpendicular) to the surface an object is touching, like a table pushing up on a box."],
+[1,"Newton's 3rd law","For every action there is an equal and opposite reaction."],
+[1,"Newton's 3rd law while you sit in a chair","Gravity pulls you down into the chair, and the chair pushes back up on you."],
+[1,"Unit of force","The newton, written N."],
+[1,"Gravity","A noncontact force that pulls objects together. More mass = more gravity. More distance = less gravity."],
+[1,"Applied force","A force from one object to another when they are in direct contact (a push or pull)."],
+[1,"Noncontact force + examples","A force that works without touching: gravity, magnetism, electrostatic force."],
+[1,"Contact force + examples","A force where objects must touch: friction (most common), and pushing or pulling."],
+[1,"Friction","A contact force between objects that opposes (works against) motion."],
+[1,"How do you find net force?","Same direction: add. Opposite directions: subtract. The object moves in the direction of the greater force."],
+[1,"Magnetism","A noncontact force. Like poles repel (N–N, S–S), opposite poles attract (N–S). More distance = weaker pull."],
+[2,"What is a wave?","A disturbance or vibration that transfers energy from one place to another."],
+[2,"Potential energy","Stored energy. Common forms: gravitational, elastic, chemical."],
+[2,"Elastic potential energy depends on…","How much an object is compressed or stretched."],
+[2,"Gravitational potential energy depends on…","Mass and height. Increase either one and PE goes up."],
+[2,"Kinetic energy","The energy of moving objects. Increase mass or speed and KE goes up."],
+[2,"How does potential energy affect kinetic energy?","More potential energy means more kinetic energy when the potential energy is transformed into motion."],
+[2,"Energy moving from one object to another is called…","Energy transfer."],
+[2,"Which energy can be transferred between objects: kinetic or potential?","Kinetic energy (that's the answer on your review key)."],
+[3,"Solid","Lowest kinetic energy. Has its own shape and volume without a container."],
+[3,"Liquid","Medium kinetic energy. Takes the shape of its container but keeps its own volume."],
+[3,"Gas","Highest kinetic energy. Fills its container completely."],
+[3,"Solid, liquid and gas containers: what do they have in common?","The same number of particles."],
+[3,"Pure substance","Made of only one type of element or compound. It can't be separated easily."],
+[3,"Element","The simplest substance that keeps its properties. It can't be separated by physical means."],
+[3,"How is the periodic table grouped?","By properties, into metals, metalloids and nonmetals."],
+[3,"Properties of metals","Malleable (pound into thin sheets), good conductors of heat and electricity, and high luster (shiny)."],
+[3,"What always happens in a chemical change?","One or more NEW substances are created."],
+[3,"4 indicators of a chemical change","Temperature change, color change, gas produced (odor, bubbles, fizzing), precipitate."],
+[3,"Precipitate","A solid that forms when two liquids are mixed."],
+[4,"What causes the seasons?","Earth's tilt, which makes each place get different amounts of sunlight during the year."],
+[4,"Northern Hemisphere summer: where does the North Pole point?","Toward the sun. Days are longer."],
+[4,"Northern Hemisphere winter: where does the North Pole point?","Away from the sun. Days are shorter."],
+[4,"Spring and fall equinox","The poles tilt neither toward nor away from the sun. Day and night are equal in both hemispheres."],
+[4,"Summer in the north means ___ in the south","Winter. The hemispheres have opposite seasons."],
+[4,"Revolution","Earth moving around the sun. Takes 365 days (1 year). Causes the seasons."],
+[4,"Rotation","Earth spinning on its axis. Takes 24 hours (1 day). Causes day and night."],
+[4,"What is a tide?","The rising and falling of sea level caused by the gravity of the moon and sun."],
+[4,"How many tides each day?","2 high tides and 2 low tides."],
+[4,"Spring tide","Sun, Earth and moon in a line: greatest pull. Highest highs, lowest lows (biggest difference)."],
+[4,"Neap tide","Sun, Earth and moon at a 90° angle: least pull. Lowest highs, highest lows (smallest difference)."]];
+const QS=[
+[0,"Maya tests whether the amount of sunlight changes how tall bean plants grow. What is the independent variable?",["Amount of sunlight","Height of the plants","Type of soil","Size of the pots"],"The IV is what Maya changes on purpose: the sunlight."],
+[0,"In the same bean plant experiment, what is the dependent variable?",["Height of the plants","Amount of sunlight","Amount of water","Kind of bean"],"The DV is what she measures to see if sunlight made a difference: plant height."],
+[0,"Why do scientists keep constants the same?",["So the test is fair","So the experiment goes faster","So they get the answer they want","So there is no dependent variable"],"Constants could change, but are kept the same so only the IV affects the result."],
+[0,"What is the purpose of a control group?",["To compare the experiment to something unchanged","To change two variables at once","To measure the independent variable","To write the claim"],"The control group is not changed, so it shows what happens without the IV."],
+[0,"You test which laundry soap removes stains best. How do you know which is better?",["Measure how much stain is left","Change the size of the stain","Use a different shirt each time","Count the soap bottles"],"How much stain is left is the dependent variable you observe."],
+[0,"In a CER conclusion, what does the E stand for?",["Evidence","Experiment","Energy","Explanation"],"Claim, Evidence, Reasoning. Evidence is the data that backs up your claim."],
+[1,"What unit is force measured in?",["Newtons (N)","Meters (m)","Grams (g)","Joules (J)"],"Force is measured in newtons, written N."],
+[1,"A box sits on a table. The table pushes up on it at 90°. What is this force called?",["Normal force","Friction","Applied force","Magnetism"],"A normal force acts perpendicular (90°) to the surface."],
+[1,"You sit in a chair. Gravity pulls you down. What does the chair do?",["Pushes up on you with an equal force","Pulls you down harder","Does nothing","Pushes you sideways"],"Newton's 3rd law: equal and opposite reaction."],
+[1,"Which is a noncontact force?",["Magnetism","Friction","A kick","Pushing a cart"],"Gravity, magnetism and electrostatic forces work without touching."],
+[1,"Which is a contact force?",["Friction","Gravity","Magnetism","Electrostatic force"],"Friction only happens when objects touch."],
+[1,"What does friction do?",["Opposes motion","Speeds objects up","Pulls objects together from far away","Makes objects float"],"Friction is a contact force that works against motion."],
+[1,"Two kids push a box to the right with 10 N and 5 N. What is the net force?",["15 N to the right","5 N to the right","50 N to the right","0 N"],"Same direction: add. 10 + 5 = 15 N right."],
+[1,"One team pulls a rope left with 30 N, the other pulls right with 20 N. What happens?",["Rope moves left with 10 N net force","Rope moves right with 50 N","Rope doesn't move","Rope moves right with 10 N"],"Opposite directions: subtract. 30 − 20 = 10 N toward the bigger force (left)."],
+[1,"Which pair of magnet ends will ATTRACT?",["North and south","North and north","South and south","None of these"],"Opposite poles attract; like poles repel."],
+[1,"How does distance affect gravity?",["More distance means less gravity","More distance means more gravity","Distance has no effect","Gravity only works up close"],"The farther apart objects are, the weaker the pull."],
+[1,"Which object has the MOST gravitational pull?",["A planet","A car","A basketball","A pencil"],"More mass means more gravity."],
+[2,"What does a wave transfer?",["Energy","Matter","Water only","Air only"],"A wave is a disturbance that moves energy from one place to another."],
+[2,"Potential energy is…",["Stored energy","Energy of motion","Energy from waves only","Heat"],"Potential energy is stored: gravitational, elastic or chemical."],
+[2,"Which two things affect gravitational potential energy?",["Mass and height","Speed and color","Temperature and shape","Stretch and compression"],"Heavier and higher means more gravitational PE."],
+[2,"Which two things affect elastic potential energy?",["How much it is stretched or compressed","Mass and speed","Height and color","Temperature and volume"],"A rubber band stretched farther stores more energy."],
+[2,"Which two things affect kinetic energy?",["Mass and speed","Height and mass","Stretch and height","Color and size"],"Faster or heavier moving objects have more KE."],
+[2,"A roller coaster car is at the top of a tall hill. What happens as it goes down?",["Potential energy turns into kinetic energy","Kinetic energy turns into potential energy","It loses all its energy","Its mass increases"],"Stored height energy (PE) transforms into motion energy (KE)."],
+[2,"Which ball has the most kinetic energy?",["A heavy ball rolling fast","A light ball rolling slowly","A heavy ball sitting still","A light ball sitting still"],"KE goes up with both mass and speed."],
+[2,"A bowling ball hits pins and they fly. This is called…",["Energy transfer","Chemical change","Potential energy","Friction"],"Energy moved from one object (ball) to others (pins)."],
+[3,"Which state of matter has the LOWEST kinetic energy?",["Solid","Liquid","Gas","They are all equal"],"Solid particles move the least."],
+[3,"Which state of matter fills its container completely?",["Gas","Liquid","Solid","None"],"Gas particles have the most energy and spread out to fill the space."],
+[3,"A liquid…",["Takes the shape of its container but keeps its volume","Has its own shape and volume","Fills the whole container","Has the most kinetic energy"],"Liquids have medium KE: they flow to fit the shape but keep their volume."],
+[3,"Three containers hold a solid, liquid and gas of the same substance. What do they have in common?",["Same number of particles","Same shape","Same kinetic energy","Same temperature"],"That's the answer from your review: same number of particles."],
+[3,"Which is a property of metals?",["Good conductor of heat and electricity","Dull and brittle","Always a gas","Can't be shaped"],"Metals conduct, are malleable and shiny (luster)."],
+[3,"\"Malleable\" means…",["Can be pounded into thin sheets","Shiny","Conducts electricity","Breaks easily"],"Malleable metals can be hammered flat, like aluminum foil."],
+[3,"How are elements grouped on the periodic table?",["Metals, metalloids, nonmetals","Solids, liquids, gases","Big and small","Alphabetically"],"Elements are arranged by their properties."],
+[3,"What ALWAYS happens in a chemical change?",["A new substance forms","It melts","It changes shape","It gets colder"],"Every chemical change creates at least one new substance."],
+[3,"Which is NOT an indicator of a chemical change?",["Ice cube changing shape as it melts","Bubbles and fizzing","A color change","A solid forming from two liquids"],"Melting is a physical change: still water, no new substance."],
+[3,"Two clear liquids are mixed and a cloudy solid appears. This solid is called a…",["Precipitate","Element","Gas","Metalloid"],"A precipitate is a solid formed from two liquids."],
+[3,"An element…",["Can't be separated by physical means","Is made of two compounds","Is always a metal","Can be filtered apart"],"An element is the simplest substance that keeps its properties."],
+[4,"What causes Earth's seasons?",["The tilt of Earth's axis","Earth's distance from the moon","Ocean tides","Earth spinning faster"],"The tilt changes how much sunlight each hemisphere gets."],
+[4,"It's summer in the Northern Hemisphere. The North Pole is tilted…",["Toward the sun","Away from the sun","Neither toward nor away","Toward the moon"],"Tilted toward the sun = more direct light and longer days."],
+[4,"It's summer in the Northern Hemisphere. What season is it in the Southern Hemisphere?",["Winter","Summer","Spring","Fall"],"The hemispheres always have opposite seasons."],
+[4,"During an equinox, day and night are…",["Equal","Day is much longer","Night is much longer","There is no night"],"At the spring and fall equinoxes, both hemispheres get equal daylight."],
+[4,"How long does one rotation of Earth take?",["24 hours","365 days","1 month","12 hours"],"Rotation (spinning on its axis) takes 1 day and causes day and night."],
+[4,"Earth's revolution around the sun causes…",["Seasons","Day and night","Tides","Moon phases only"],"One revolution takes 365 days and, with the tilt, brings the seasons."],
+[4,"How many high tides happen each day?",["2","1","4","0"],"There are 2 high tides and 2 low tides each day."],
+[4,"Tides are caused mainly by…",["Gravity of the moon and sun","Wind","Earth's tilt","Ocean animals"],"The pull of the moon and sun makes the water rise and fall."],
+[4,"When the sun, Earth and moon line up, we get…",["Spring tides","Neap tides","No tides","An equinox"],"In a line = greatest pull = biggest difference between high and low tide."],
+[4,"During a neap tide, the sun, Earth and moon form a…",["90° angle","Straight line","Circle","Triangle with Earth outside"],"At 90° the pulls partly cancel: smallest difference between tides."]];
+
+const DAY=864e5,INT=[0,0,DAY,2*DAY,4*DAY,8*DAY];
+const K="sci6-study-v1";
+let S={c:{},quiz:[],days:[],units:[0,1,2,3,4]};
+try{const r=JSON.parse(localStorage.getItem(K));if(r)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st=i=>S.c[i]||{b:1,d:0};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+
+function streak(){
+  const set=new Set(S.days);let n=0,d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  while(set.has(d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate())){n++;d.setDate(d.getDate()-1)}
+  $("streak").textContent=n?`${n}-day study streak`:"Start your streak today";
+}
+function mark(){if(!S.days.includes(today())){S.days.push(today());save();streak()}}
+
+function renderUnits(){
+  $("units").innerHTML=`<button class="chip" data-u="all" aria-pressed="${S.units.length===5}">All units</button>`+UNITS.map((u,i)=>`<button class="chip" data-u="${i}" aria-pressed="${S.units.includes(i)&&S.units.length<5}">Unit ${i}: ${u}</button>`).join("");
+}
+$("units").onclick=e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  const u=b.dataset.u;
+  if(u==="all")S.units=[0,1,2,3,4];
+  else{const n=+u;if(S.units.length===5)S.units=[n];else if(S.units.includes(n)){S.units=S.units.filter(x=>x!==n);if(!S.units.length)S.units=[0,1,2,3,4]}else S.units.push(n)}
+  save();renderUnits();startCards();if(!quiz||quiz.done)quizSetup();
+};
+
+/* Flashcards */
+let queue=[],cur=null,flipped=false,cram=false,seen=0;
+function startCards(c){
+  cram=!!c;const now=Date.now();
+  const pool=CARDS.map((x,i)=>i).filter(i=>S.units.includes(CARDS[i][0]));
+  queue=shuf(cram?pool:pool.filter(i=>st(i).d<=now));
+  queue.sort((a,b)=>st(a).b-st(b).b);
+  seen=0;nextCard();
+}
+function nextCard(){
+  cur=queue.shift();flipped=false;
+  const pool=CARDS.filter(x=>S.units.includes(x[0])).length;
+  if(cur===undefined){
+    const next=Math.min(...CARDS.map((x,i)=>i).filter(i=>S.units.includes(CARDS[i][0])).map(i=>st(i).d));
+    const when=next>Date.now()?new Date(next).toLocaleDateString(undefined,{weekday:"long"}):"now";
+    $("cardCount").textContent=`${pool} cards in these units`;$("boxInfo").textContent="";
+    $("cardArea").innerHTML=`<div class="done"><h2>${seen?"Nice work! All caught up.":"Nothing due right now"}</h2><p>Your next cards are due ${esc(when)}. Spaced repetition works best a little every day.</p><button id="cram">Review all cards anyway</button><button class="ghost" data-go="quiz">Take a practice quiz</button></div>`;
+    return;
+  }
+  const [u,f,b]=CARDS[cur];
+  $("cardCount").textContent=`${queue.length+1} left this round${cram?" (review all)":""}`;
+  $("boxInfo").textContent=`Box ${st(cur).b} of 5`;
+  $("cardArea").innerHTML=`<div class="scene"><div class="fc" id="fc"><div class="face front"><div class="tag">Unit ${u} · ${UNITS[u]}</div><h2>${esc(f)}</h2><span class="tap">Say it out loud, then tap to flip</span></div><div class="face back"><div class="tag">Answer</div><p>${esc(b)}</p></div></div></div><div id="ctl"><button class="flipb" id="flipb">Show answer</button></div>`;
+}
+function flip(){
+  if(cur==null||flipped)return;flipped=true;$("fc").classList.add("flip");
+  $("ctl").innerHTML=`<div class="rate"><button class="r1" data-r="1">Didn't know</button><button class="r2" data-r="2">Kinda</button><button class="r3" data-r="3">Got it!</button></div>`;
+}
+function rate(r){
+  if(!flipped)return;
+  const s=st(cur);let b=s.b;
+  if(r===1){b=1;queue.splice(Math.min(3,queue.length),0,cur)}
+  else if(r===2){b=Math.max(1,b);if(b===1)queue.splice(Math.min(6,queue.length),0,cur)}
+  else b=Math.min(5,b+1);
+  S.c[cur]={b,d:Date.now()+(r===1?0:r===2?Math.max(INT[b],DAY/2):INT[b])};
+  seen++;mark();save();nextCard();
+}
+$("cardArea").onclick=e=>{
+  if(e.target.closest("#fc")||e.target.id==="flipb")flip();
+  const r=e.target.closest("[data-r]");if(r)rate(+r.dataset.r);
+  if(e.target.id==="cram")startCards(true);
+};
+document.addEventListener("keydown",e=>{
+  if($("cards").classList.contains("hide")||e.target.tagName==="BUTTON"&&e.key===" ")return;
+  if(e.key===" "){e.preventDefault();flip()}
+  if(["1","2","3"].includes(e.key))rate(+e.key);
+});
+
+/* Quiz */
+let quiz=null;
+function quizSetup(){
+  quiz=null;const n=QS.filter(q=>S.units.includes(q[0])).length;
+  $("quizArea").innerHTML=`<div class="qcard"><div class="tag">Practice quiz</div><h2>Mixed questions from the units you picked (${n} available). Wrong answers explain why.</h2><div class="setup"><button data-n="10">10 questions</button><button data-n="20">20 questions</button><button data-n="${n}">All ${n}</button></div></div>`;
+}
+function startQuiz(n){
+  const pool=shuf(QS.filter(q=>S.units.includes(q[0]))).slice(0,n);
+  quiz={qs:pool.map(q=>({q,o:shuf(q[2].map((t,i)=>({t,ok:i===0})))})),i:0,score:0,miss:[],ans:false};
+  showQ();
+}
+function showQ(){
+  const {qs,i}=quiz,{q,o}=qs[i];
+  $("quizArea").innerHTML=`<div class="bar"><span>Question ${i+1} of ${qs.length}</span><span>Score ${quiz.score}</span></div><div class="meter"><i style="width:${i/qs.length*100}%"></i></div><div class="qcard"><div class="tag">Unit ${q[0]} · ${UNITS[q[0]]}</div><h2>${esc(q[1])}</h2><div class="opts">${o.map((x,j)=>`<button class="opt" data-o="${j}"><b>${"ABCD"[j]}</b><span>${esc(x.t)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+}
+function answer(j){
+  if(quiz.ans)return;quiz.ans=true;
+  const {q,o}=quiz.qs[quiz.i],ok=o[j].ok;
+  if(ok)quiz.score++;else quiz.miss.push(q);
+  document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(o[k].ok)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
+  $("fb").innerHTML=`<div class="explain"><b>${ok?"Correct!":"Not quite."}</b> ${esc(q[3])}</div><button class="next" id="nextQ">${quiz.i+1<quiz.qs.length?"Next question":"See my score"}</button>`;
+  $("nextQ").focus();
+}
+function finish(){
+  const t=quiz.qs.length,p=Math.round(quiz.score/t*100);quiz.done=true;
+  S.quiz.push({d:Date.now(),s:quiz.score,t});S.quiz=S.quiz.slice(-20);mark();save();
+  $("quizArea").innerHTML=`<div class="done"><h2>${p}%: ${quiz.score} out of ${t}</h2><p>${p>=90?"Excellent! You're ready for this part.":p>=70?"Good job. Review the ones you missed below.":"Keep going. Study the flashcards for these units, then try again."}</p><button id="again">New quiz</button>${quiz.miss.length?`<button class="ghost" id="retry">Retry the ${quiz.miss.length} I missed</button>`:""}<div class="miss">${quiz.miss.map(q=>`<div>${esc(q[1])}<br><small>${esc(q[2][0])}</small></div>`).join("")}</div></div>`;
+}
+$("quizArea").onclick=e=>{
+  const n=e.target.closest("[data-n]");if(n){startQuiz(+n.dataset.n);return}
+  const o=e.target.closest("[data-o]");if(o){answer(+o.dataset.o);return}
+  if(e.target.id==="nextQ"){quiz.ans=false;quiz.i++;quiz.i<quiz.qs.length?showQ():finish()}
+  if(e.target.id==="again")quizSetup();
+  if(e.target.id==="retry"){const m=quiz.miss;quiz={qs:shuf(m).map(q=>({q,o:shuf(q[2].map((t,i)=>({t,ok:i===0})))})),i:0,score:0,miss:[],ans:false};showQ()}
+};
+
+/* Progress */
+function renderProg(){
+  $("progRows").innerHTML=UNITS.map((u,k)=>{
+    const ids=CARDS.map((x,i)=>i).filter(i=>CARDS[i][0]===k),n=ids.length;
+    const lo=ids.filter(i=>st(i).b<=1).length,hi=ids.filter(i=>st(i).b>=5).length,mid=n-lo-hi;
+    return `<div class="prow"><span>Unit ${k}: ${u}</span><div class="tr"><i style="width:${lo/n*100}%;background:var(--cor)"></i><i style="width:${mid/n*100}%;background:var(--hl)"></i><i style="width:${hi/n*100}%;background:var(--ok)"></i></div><span>${Math.round((ids.reduce((a,i)=>a+st(i).b-1,0))/(n*4)*100)}%</span></div>`}).join("");
+  $("quizHist").innerHTML=S.quiz.length?S.quiz.slice().reverse().slice(0,8).map(q=>`<div class="prow"><span>${new Date(q.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><div class="tr"><i style="width:${q.s/q.t*100}%;background:var(--cob)"></i></div><span>${Math.round(q.s/q.t*100)}%</span></div>`).join(""):`<p>No quizzes yet. Take one from the Practice quiz tab.</p>`;
+}
+$("reset").onclick=()=>$("resetAsk").classList.remove("hide");
+$("resetYes").onclick=()=>{S.c={};S.quiz=[];S.days=[];save();$("resetAsk").classList.add("hide");renderProg();streak();startCards()};
+
+/* Tabs */
+function tab(t){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  ["cards","quiz","prog"].forEach(s=>$(s).classList.toggle("hide",s!==t));
+  const showU=t!=="prog";$("units").classList.toggle("hide",!showU);$("unitHint").classList.toggle("hide",!showU);
+  if(t==="prog")renderProg();
+}
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)tab(b.dataset.tab)};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)tab(g.dataset.go)});
+
+renderUnits();streak();startCards();quizSetup();
+}
+</script>
+</body>
+</html>
