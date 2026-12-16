@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#2b5cff,#1b2c8c);--sky2:light-dark(#5b86ff,#2a3fa8);--sun:#ffc83d;--ink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(var(--sky),var(--sky2));color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:24px max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+main{width:100%;max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font-size:clamp(38px,6vw,56px);line-height:1.05;font-weight:800;margin:0 0 14px}
+p{font-size:19px;margin:0 0 26px;max-width:26em;opacity:.95}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#1b1d2e;text-decoration:none;font-weight:800;font-size:20px;min-height:60px;padding:0 30px;border-radius:999px;box-shadow:0 6px 0 #d99a10,0 10px 24px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(-2px)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a10,0 4px 10px rgba(0,0,0,.25)}
+.go:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.go svg{transition:transform .15s}.go:hover svg{transform:translateX(4px)}
+svg.art{width:100%;height:auto;display:block}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.tw{animation:tw 2s ease-in-out infinite}.tw2{animation-delay:.7s}.tw3{animation-delay:1.3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes tw{50%{opacity:.25}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);text-align:center}p{margin-inline:auto}svg.art{max-width:380px;margin:0 auto;order:-1}}
+</style>
+<main>
+ <div>
+  <h1 id="hi">Welcome, scholar!</h1>
+  <p>Your study hub has everything you need to review math and social studies. Pick a subject, practice a little, and watch your stars add up.</p>
+  <a class="go" href="https://claude.ai/artifact/CybCAE3frsqL1kZJRPiHvr">Let’s get started<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+ <svg class="art" viewBox="0 0 400 340" role="img" aria-label="A smiling frog sits on a stack of books next to a globe, under a sun and stars">
+  <circle cx="330" cy="62" r="40" fill="#ffc83d"/><circle cx="318" cy="50" r="13" fill="#fff" opacity=".35"/>
+  <g fill="#fff"><path class="tw" d="M60 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="tw tw2" d="M190 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="tw tw3" d="M250 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+  <g fill="#fff" opacity=".2"><ellipse cx="110" cy="110" rx="60" ry="18"/><ellipse cx="140" cy="96" rx="34" ry="20"/></g>
+  <ellipse cx="200" cy="322" rx="170" ry="12" fill="#0b1a5c" opacity=".3"/>
+  <rect x="300" y="300" width="56" height="16" rx="4" fill="#7a4a1e"/><rect x="322" y="276" width="12" height="26" fill="#9a6a3a"/>
+  <path d="M276 214a52 52 0 0 0 104 0" fill="none" stroke="#c9a25a" stroke-width="6"/>
+  <circle cx="328" cy="212" r="46" fill="#3aa0ff"/>
+  <path d="M296 188c11-7 24-4 28 4s-4 13 2 20-2 15-11 13-15-11-21-9-9-13 2-28zM338 178c11 2 19 9 24 17-6 2-11-2-17 0s-4 11-11 9-6-11-2-17 2-9 6-9zM340 226c9-4 19 0 22 6s-7 15-15 15-11-15-7-21z" fill="#3cc47c"/>
+  <circle cx="312" cy="196" r="15" fill="#fff" opacity=".2"/>
+  <rect x="46" y="282" width="230" height="34" rx="6" fill="#3cc47c"/><rect x="256" y="282" width="10" height="34" fill="#fff" opacity=".85"/><rect x="46" y="282" width="230" height="8" rx="4" fill="#fff" opacity=".2"/>
+  <rect x="62" y="248" width="200" height="34" rx="6" fill="#ff5b3a"/><rect x="244" y="248" width="10" height="34" fill="#fff" opacity=".85"/><text x="150" y="271" font-size="17" font-weight="800" text-anchor="middle" fill="#fff" font-family="Lexend,sans-serif">MATH</text>
+  <rect x="54" y="214" width="214" height="34" rx="6" fill="#ffc83d"/><rect x="250" y="214" width="10" height="34" fill="#fff" opacity=".85"/><text x="150" y="237" font-size="14" font-weight="800" text-anchor="middle" fill="#7a4a00" font-family="Lexend,sans-serif">SOCIAL STUDIES</text>
+  <ellipse cx="158" cy="214" rx="46" ry="7" fill="#000" opacity=".15"/>
+  <g class="bob"><g transform="translate(158 212)">
+   <ellipse cx="-30" cy="-5" rx="20" ry="9" fill="#239a5c"/><ellipse cx="30" cy="-5" rx="20" ry="9" fill="#239a5c"/>
+   <ellipse cx="0" cy="-38" rx="40" ry="32" fill="#3cc47c"/><ellipse cx="-10" cy="-48" rx="20" ry="10" fill="#fff" opacity=".2"/>
+   <ellipse cx="0" cy="-25" rx="24" ry="16" fill="#c5f2d6"/>
+   <circle cx="-19" cy="-68" r="15" fill="#3cc47c"/><circle cx="19" cy="-68" r="15" fill="#3cc47c"/>
+   <circle cx="-19" cy="-69" r="10" fill="#fff"/><circle cx="19" cy="-69" r="10" fill="#fff"/>
+   <circle cx="-17" cy="-69" r="5" fill="#151a33"/><circle cx="21" cy="-69" r="5" fill="#151a33"/>
+   <circle cx="-15" cy="-71" r="1.8" fill="#fff"/><circle cx="23" cy="-71" r="1.8" fill="#fff"/>
+   <path d="M-15 -42q15 12 30 0" fill="none" stroke="#14603a" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="-28" cy="-45" r="5" fill="#ff9aa8" opacity=".8"/><circle cx="28" cy="-45" r="5" fill="#ff9aa8" opacity=".8"/>
+   <path d="M38 -40q22-14 26-36" fill="none" stroke="#3cc47c" stroke-width="9" stroke-linecap="round"/>
+   <circle cx="64" cy="-80" r="8" fill="#3cc47c"/>
+  </g></g>
+ </svg>
+</main>
+
+<script>
+{
+const h=new Date().getHours();
+document.getElementById('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', scholar!';
+}
+</script>
+</body>
+</html>
