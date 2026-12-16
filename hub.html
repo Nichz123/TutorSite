@@ -25,7 +25,7 @@ a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .top{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;display:flex;align-items:center;padding:8px max(5vw,16px);box-shadow:0 1px 0 rgba(255,255,255,.15)}
 .top a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;font-weight:800;background:rgba(255,255,255,.16)}
 </style>
-<nav class="top" aria-label="Site"><a href="#" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>Study hub</a></nav>
+<nav class="top" aria-label="Site"><a href="index.html" title="Back to the welcome page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>Study hub</a></nav>
 <style>
 header{background:var(--hero);color:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -70,8 +70,8 @@ globe:`<svg viewBox="0 0 220 124"><ellipse cx="110" cy="116" rx="54" ry="6" fill
 };
 // Add a subject: one more line here.
 const SUBJECTS=[
- {title:'Math: Rational numbers',desc:'Negatives, decimals, fractions and word problems, with 50 practice problems per topic.',url:'https://claude.ai/artifact/XkCxXkiyxeTicoyeJ7CZvP',art:'math',c:'#2b5cff'},
- {title:'Social studies: Contemporary World',desc:'Midterm review for Contemporary World.',url:'https://claude.ai/artifact/EDobdBrr1YMxbqANF58hAK',art:'globe',c:'#ff9f1c'}
+ {title:'Math: Rational numbers',desc:'Negatives, decimals, fractions and word problems, with 50 practice problems per topic.',url:'math.html',art:'math',c:'#2b5cff'},
+ {title:'Social studies: Contemporary World',desc:'Midterm review for Contemporary World.',url:'social-studies.html',art:'globe',c:'#ff9f1c'}
 ];
 document.getElementById('grid').innerHTML=SUBJECTS.map(s=>`<a class="card" href="${s.url}" style="--c:${s.c}"><div class="art">${ART[s.art]}</div><div class="t"><h2>${s.title}</h2><p>${s.desc}</p><span class="go">Open review →</span></div></a>`).join('');
 }
