@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELA semester review</title>
+<meta name="claude:search" content="A 6th grade ELA semester exam review app covering grammar, capitalization, sentence types, plot, story elements, genres, figurative language, writing craft and the novels Refugee and The Lightning Thief. Students read short notes, flip flashcards, take quizzes with explanations and play a tap-to-capitalize proofreading game. Violet storybook look with an open book and a plot mountain, like a flashcard and quiz trainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141030);--ink:light-dark(#1b1733,#f1eeff);--soft:light-dark(#f3f0ff,#211b4a);--line:light-dark(#ddd6f7,#3a3170);--mute:light-dark(#585274,#b3abdc);--hero:light-dark(#6a3df0,#3b2394);--sun:#ffc83d;--c:#6a3df0;--ok:light-dark(#11895a,#4fd69a);--bad:light-dark(#d93a20,#ff7d62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.top a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:999px;font-weight:600;white-space:nowrap}
+.top a:hover{background:rgba(255,255,255,.14)}
+.top .home{background:rgba(255,255,255,.16);padding:0 14px 0 12px}
+.top .sep{opacity:.6}
+#crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
+@media(max-width:520px){.top .home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#totop{position:fixed;right:16px;bottom:16px;z-index:20;width:52px;height:52px;border-radius:50%;background:var(--sun);color:#1b1d2e;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s;padding:0}
+#totop.on{opacity:1;pointer-events:auto}
+</style>
+<nav class="top" aria-label="Site">
+ <a class="home" href="hub.html" title="Back to Study hub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Study hub</span></a>
+ <span class="sep" aria-hidden="true">›</span><a href="#">ELA</a>
+ <span class="sep" id="crumbsep" aria-hidden="true" hidden>›</span><span id="crumb"></span>
+</nav>
+<button id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<style>
+#hero{background:var(--hero);color:#fff}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+#hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+#hero p{font-size:18px;max-width:30em;opacity:.95;margin:14px 0 22px}
+#hero .go{background:var(--sun);color:#1b1d2e;font-size:17px;padding:12px 22px;text-decoration:none;border-radius:14px;font-weight:800;display:inline-block}
+#hero svg{width:100%;height:auto;display:block}
+.bolt{animation:zap 3s ease-in-out infinite}@keyframes zap{50%{transform:translateY(-6px)}}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero svg{max-width:520px;margin:0 auto}}
+</style>
+<header id="hero" class="band">
+ <div class="wrap">
+  <div>
+   <h1>ELA semester review</h1>
+   <p>Grammar, story elements, figurative language and both novels. Read the notes, flip the flashcards, then test yourself.</p>
+   <a class="go" href="#test">Take a practice test</a>
+  </div>
+  <svg viewBox="0 0 640 300" role="img" aria-label="An open book with a plot mountain rising from its pages: exposition, rising action, climax, falling action, resolution">
+   <g fill="#fff" opacity=".18"><circle cx="70" cy="60" r="5"/><circle cx="580" cy="40" r="4"/><circle cx="520" cy="110" r="3"/><circle cx="120" cy="140" r="3"/></g>
+   <ellipse cx="320" cy="284" rx="270" ry="12" fill="#1a0b5c" opacity=".35"/>
+   <path d="M60 230Q190 200 320 238Q450 200 580 230V276Q450 248 320 284Q190 248 60 276Z" fill="#d9ccff"/>
+   <path d="M70 222Q190 192 318 228V272Q190 240 70 266Z" fill="#fff"/><path d="M322 228Q450 192 570 222V266Q450 240 322 272Z" fill="#f4efff"/>
+   <path d="M318 228V272M322 228V272" stroke="#b9a6ff" stroke-width="2"/>
+   <g stroke="#cfc3f5" stroke-width="3" stroke-linecap="round"><path d="M110 236q60-12 170 0M110 250q60-12 170 0M360 236q100-14 170 0M360 250q100-14 170 0"/></g>
+   <path d="M96 214L230 180L330 80L420 170L560 198" fill="none" stroke="#ffc83d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   <g fill="#fff"><circle cx="96" cy="214" r="9"/><circle cx="230" cy="180" r="9"/><circle cx="330" cy="80" r="12"/><circle cx="420" cy="170" r="9"/><circle cx="560" cy="198" r="9"/></g>
+   <g fill="#fff" font-family="Lexend,sans-serif" font-size="16" font-weight="600" text-anchor="middle"><text x="92" y="196">Exposition</text><text x="196" y="160">Rising action</text><text x="330" y="56" font-size="20" font-weight="800">Climax</text><text x="472" y="152">Falling action</text><text x="572" y="180">Resolution</text></g>
+   <g class="bolt"><path d="M410 30l-26 44h20l-14 38 38-52h-21l17-30z" fill="#ffc83d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+#app{min-height:60vh}
+.sec{margin-top:30px}.sec:first-child{margin-top:0}
+.sec h2{font-size:clamp(24px,3vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--soft);border-radius:22px;overflow:hidden;border:2px solid transparent;transition:transform .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.art{background:color-mix(in srgb,var(--c) 18%,var(--bg));display:grid;place-items:center;padding:12px}
+.art svg{width:150px;height:auto}
+.card .t{padding:14px 18px 18px}.card h3{font-size:19px}.card p{margin:6px 0 10px;color:var(--mute);font-size:15px}
+.stars{display:flex;gap:3px;align-items:center;font-size:13px;color:var(--mute)}.stars svg{width:18px;height:18px}
+.sub{color:var(--mute);margin:6px 0 0}
+.tb{display:flex;gap:18px;align-items:center;background:color-mix(in srgb,var(--c) 18%,var(--bg));border-radius:24px;padding:16px 20px;margin-top:4px;flex-wrap:wrap}
+.tb .art{background:none;padding:0}.tb .art svg{width:110px}.tb h2{font-size:clamp(28px,4vw,40px)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.rule{background:var(--soft);border-radius:18px;padding:16px 18px}
+.rule b.big{display:block;font-size:20px;margin-bottom:4px;color:var(--c)}
+.rule p{margin:4px 0 0}
+.ex{display:block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.viz{background:var(--soft);border-radius:18px;padding:16px;margin-top:14px}.viz svg{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips span{background:var(--bg);border-radius:99px;padding:4px 12px;font-weight:600}
+u.u2{text-decoration:underline double}
+</style>
+<main id="app" class="band"><div class="wrap"><h2>Pick a topic</h2></div></main>
+
+<style>
+.fcw{max-width:720px}
+.fc{perspective:1400px;cursor:pointer;margin-bottom:12px}
+.fci{position:relative;min-height:260px;transform-style:preserve-3d;transition:transform .45s}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:26px clamp(18px,4vw,36px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.front{background:var(--c);color:#fff}.front h3{font-size:clamp(24px,4vw,32px)}
+.back{background:var(--soft);border:2px solid var(--line);transform:rotateY(180deg);font-size:clamp(17px,2.4vw,20px)}
+.small{font-size:13px;opacity:.8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pri{background:var(--c);border-color:var(--c);color:#fff}
+.qz{background:var(--soft);border-radius:22px;padding:clamp(16px,3vw,28px);max-width:820px;position:relative;overflow:hidden}
+.qz .q{font-size:clamp(20px,3vw,25px);font-weight:600;line-height:1.35;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--bg)}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--c) 20%,var(--bg));display:grid;place-items:center;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--c)}.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.why{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px}.meta b{color:var(--ink)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.miss{margin-top:16px}.miss div{border-top:1px solid var(--line);padding:10px 0}.miss small{display:block;color:var(--ok);font-weight:600}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.w{min-height:44px;padding:6px 10px;border-radius:10px;font-size:19px;font-weight:400;background:var(--bg)}
+.w.on{border-color:var(--c);font-weight:800}
+.w.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.w.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.w.missed{border-color:var(--bad);border-style:dashed}
+#fb{font-weight:600;min-height:1.5em}#fb.ok{color:var(--ok)}#fb.no{color:var(--bad)}
+.fx i{position:absolute;width:10px;height:10px;border-radius:3px;left:50%;top:40%;animation:pop .9s ease-out forwards;pointer-events:none}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+footer{color:var(--mute);font-size:14px}
+</style>
+<footer class="band"><div class="wrap">Built from the ELA semester exam review packet. Keys on flashcards: Space flips, ← → move.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* small drawings */
+const paper=(inner)=>`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="60" ry="6" fill="#000" opacity=".12"/><rect x="14" y="10" width="132" height="86" rx="10" fill="#fff"/>${inner}</svg>`;
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-family="Lexend,sans-serif" font-size="15" font-weight="600" fill="#1b1733" ${o}>${s}</text>`;
+const ART={
+sentences:paper(T(26,46,'A small crab')+T(26,72,'pinched my toe.')+`<path d="M86 52h40" stroke="#6a3df0" stroke-width="3"/><path d="M26 78h58M26 83h58" stroke="#ff5b3a" stroke-width="3"/>`),
+verbs:paper(`<rect x="24" y="24" width="52" height="32" rx="8" fill="#ff5b3a"/>${T(34,46,'runs','fill="#fff"')}<rect x="86" y="24" width="48" height="32" rx="8" fill="#6a3df0"/>${T(102,46,'is','fill="#fff"')}${T(26,82,'action · linking','font-size="13"')}`),
+compound:paper(T(24,46,'I ran,')+`<rect x="76" y="30" width="40" height="24" rx="6" fill="#ffc83d"/>`+T(82,47,'and')+T(24,78,'I won the race.')),
+runons:paper(T(24,52,'It rained')+`<path d="M98 34l10 26M108 34l-10 26" stroke="#ff5b3a" stroke-width="4" stroke-linecap="round"/>`+T(24,80,'we left.')+`<circle cx="104" cy="76" r="5" fill="#11895a"/>`),
+caps:paper(T(28,56,'paris, france','font-size="20"')+`<path d="M28 64h12M28 69h12M28 74h12M86 64h12M86 69h12M86 74h12" stroke="#ff5b3a" stroke-width="2.5"/>`),
+plot:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="66" ry="6" fill="#000" opacity=".12"/><path d="M14 92L56 72L84 22L108 66L146 82V96H14Z" fill="#6a3df0" opacity=".25"/><path d="M14 92L56 72L84 22L108 66L146 82" fill="none" stroke="#6a3df0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="22" r="7" fill="#ffc83d"/><path d="M84 22v-14l14 5-14 5" fill="#ff5b3a"/></svg>`,
+story:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="60" ry="6" fill="#000" opacity=".12"/><rect x="20" y="14" width="56" height="40" rx="12" fill="#6a3df0"/>${T(36,40,'I, me','fill="#fff"')}<rect x="84" y="28" width="56" height="40" rx="12" fill="#ffc83d"/>${T(96,54,'you')}<rect x="34" y="58" width="70" height="36" rx="12" fill="#ff5b3a"/>${T(42,82,'he, she','fill="#fff"')}</svg>`,
+genres:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="60" ry="6" fill="#000" opacity=".12"/>${[['#6a3df0',30,22],['#ffc83d',52,30],['#ff5b3a',74,16],['#2bb3ff',96,26]].map(([c,x,y])=>`<rect x="${x}" y="${y}" width="20" height="${96-y}" rx="3" fill="${c}"/><path d="M${x+4} ${y+10}h12M${x+4} ${y+16}h12" stroke="#fff" stroke-width="2"/>`).join('')}<g transform="rotate(18 128 60)"><rect x="118" y="24" width="20" height="72" rx="3" fill="#21b36b"/></g></svg>`,
+figurative:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="60" ry="6" fill="#000" opacity=".12"/><path d="M18 18h124a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H70l-22 18 4-18H18a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" fill="#fff"/>${T(22,46,'as fast as')}${T(22,66,'lightning','fill="#6a3df0"')}<path d="M120 30l-10 18h8l-6 16 16-22h-9l7-12z" fill="#ffc83d"/></svg>`,
+writing:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="60" ry="6" fill="#000" opacity=".12"/><rect x="20" y="14" width="96" height="84" rx="8" fill="#fff"/><path d="M32 34h70M32 50h70M32 66h44" stroke="#cfc3f5" stroke-width="4" stroke-linecap="round"/><g transform="rotate(35 110 60)"><rect x="102" y="10" width="16" height="74" rx="3" fill="#ffc83d"/><path d="M102 84h16l-8 16z" fill="#f2d3a0"/><rect x="102" y="10" width="16" height="10" rx="3" fill="#ff8f9a"/></g></svg>`,
+refugee:`<svg viewBox="0 0 160 110"><path d="M0 70q20-8 40 0t40 0 40 0 40 0V110H0z" fill="#2bb3ff"/><path d="M0 84q20-8 40 0t40 0 40 0 40 0V110H0z" fill="#1a7fd6"/><path d="M44 66h72l-10 14H54z" fill="#7a4a1e"/><path d="M80 66V24l28 36z" fill="#fff"/><path d="M78 66V30L56 60z" fill="#ffc83d"/><circle cx="130" cy="24" r="12" fill="#ffc83d"/></svg>`,
+lightning:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="50" ry="6" fill="#000" opacity=".12"/><path d="M92 8L50 62h28L62 100l48-60H80l18-32z" fill="#ffc83d" stroke="#e0a100" stroke-width="3" stroke-linejoin="round"/><path d="M88 16L70 44" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>`,
+test:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="104" rx="50" ry="5" fill="#000" opacity=".12"/><rect x="40" y="8" width="80" height="94" rx="8" fill="#b07a3c"/><rect x="48" y="18" width="64" height="78" rx="4" fill="#fff"/><rect x="64" y="4" width="32" height="14" rx="4" fill="#8a94b8"/>${[0,1,2].map(i=>`<path d="M56 ${36+i*20}l5 5 9-10" fill="none" stroke="#11895a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 ${36+i*20}h28" stroke="#c4cdea" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>`
+};
+const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffc83d':'var(--line)'}"/></svg>`;
+const rule=(t,p,ex)=>`<div class="rule"><b class="big">${t}</b><p>${p}</p>${ex?`<span class="ex">${ex}</span>`:''}</div>`;
+
+/* ---------- topics: add one by adding an object (cards = [front, back], quiz = [question, [correct, wrong, wrong, wrong], why]) ---------- */
+const TOPICS=[
+{id:'sentences',g:'Grammar',title:'Subjects & predicates',c:'#6a3df0',blurb:'Who or what, and what they do.',
+ learn:`<div class="rules">${rule('Every sentence needs two parts','A <b>subject</b> (who or what the sentence is about) and a <b>predicate</b> (the verb that tells what the subject does or is).')}${rule('Simple subject','The one main noun or pronoun. Underline it once.','A small <u>crab</u> pinched my toe.')}${rule('Simple predicate','The verb. Underline it twice.','A small crab <u class="u2">pinched</u> my toe.')}${rule('Find the verb first','Then ask “Who or what ___?” The answer is the subject.','Who snorkeled? → My <u>mother</u> <u class="u2">snorkeled</u>.')}</div>`,
+ cards:[['Simple subject','The main noun or pronoun the sentence is about (who or what). Underline once.'],['Simple predicate','The verb: what the subject does or is. Underline twice.'],['“My family went to the beach for a week.” Subject and verb?','Subject: family. Verb: went.'],['“She swam around beautiful fish.” Subject and verb?','Subject: She. Verb: swam.'],['“The beach is the best vacation spot!” Subject and verb?','Subject: beach. Verb: is.'],['Best trick for finding the subject','Find the verb first, then ask “who or what did that?”']],
+ quiz:[['What is the simple subject? “The tall girl in the red coat waved at us.”',['girl','tall','coat','waved'],'Who waved? The girl. “Tall” just describes her, and “coat” is in a phrase.'],
+ ['What is the simple predicate? “My brother kicked the ball over the fence.”',['kicked','brother','ball','fence'],'Kicked is the action: the verb.'],
+ ['What is the simple subject? “A small crab pinched my toe.”',['crab','small','toe','pinched'],'Who pinched? The crab.'],
+ ['What is the simple predicate? “Our dog sleeps on the porch every afternoon.”',['sleeps','dog','porch','afternoon'],'Sleeps tells what the dog does.'],
+ ['What is the simple subject? “Every entertainer dreams of Broadway.”',['entertainer','Every','dreams','Broadway'],'Who dreams? The entertainer.'],
+ ['What is the simple predicate? “The cookies were warm.”',['were','cookies','warm','The'],'Were is a linking verb, and it is still the predicate.'],
+ ['Every complete sentence must have…',['a subject and a verb','two verbs','a comma','a conjunction'],'Subject + verb is the minimum for a sentence.'],
+ ['What is the simple subject? “In the morning, the birds sang loudly.”',['birds','morning','sang','loudly'],'Who sang? The birds. “In the morning” is just when.']]},
+
+{id:'verbs',g:'Grammar',title:'Action & linking verbs',c:'#ff5b3a',blurb:'Doing words vs. connecting words, plus all 17 linking verbs.',
+ learn:`<div class="rules">${rule('Action verbs','Show what someone or something <b>does</b>.','We <b>traveled</b> there last year. We <b>saw</b> Phantom of the Opera.')}${rule('Linking verbs','Connect the subject to a word that <b>describes or renames</b> it. Nothing is happening.','New York <b>is</b> a wonderful place. Our tickets <b>were</b> expensive.')}${rule('The “is” test','Swap the verb for <b>is</b>. Still makes sense? It’s linking.','The soup <b>smells</b> good → The soup <b>is</b> good (linking). I <b>smell</b> the soup → I <b>is</b> the soup? No (action).')}</div>
+ <div class="viz"><b>All 17 linking verbs, in 4 groups</b>
+ <p style="margin:10px 0 0"><b>8 forms of “be”</b></p><div class="chips">${'am is are was were be being been'.split(' ').map(w=>`<span>${w}</span>`).join('')}</div>
+ <p style="margin:10px 0 0"><b>Become & seem</b></p><div class="chips">${'become became seem appear'.split(' ').map(w=>`<span>${w}</span>`).join('')}</div>
+ <p style="margin:10px 0 0"><b>5 senses</b></p><div class="chips">${'look feel sound smell taste'.split(' ').map(w=>`<span>${w}</span>`).join('')}</div>
+ <p class="sub">8 + 4 + 5 = 17. The 5 sense verbs can be action OR linking, so use the “is” test.</p></div>`,
+ cards:[['The 8 forms of “be”','am, is, are, was, were, be, being, been'],['The other 9 linking verbs','become, became, seem, appear, look, feel, sound, smell, taste'],['Action verb','Shows what the subject does: run, swam, traveled, saw.'],['Linking verb','Connects the subject to a word that describes or renames it: is, seem, became.'],['“The pizza tastes delicious.” Action or linking?','Linking. The pizza IS delicious.'],['“I taste the pizza.” Action or linking?','Action. You are doing the tasting.']],
+ quiz:[['“New York is a wonderful place.” The verb is…',['linking','action','not a verb','a helping verb only'],'Is connects New York to “a wonderful place.”'],
+ ['“We traveled there last year.” The verb is…',['action','linking','a noun','not a verb'],'Traveled is something you do.'],
+ ['“Every entertainer dreams of Broadway.” The verb is…',['action','linking','a noun','an adjective'],'Dreams is something the entertainer does.'],
+ ['“Our tickets were very expensive.” The verb is…',['linking','action','a noun','an adverb'],'Were connects tickets to “expensive.”'],
+ ['“The baby seems tired.” The verb is…',['linking','action','a noun','a conjunction'],'Seem is on the linking list: The baby IS tired.'],
+ ['“Grandpa felt the soft blanket.” The verb is…',['action','linking','a noun','an adjective'],'Grandpa is doing the feeling with his hands, so it’s action.'],
+ ['“Grandpa felt sick.” The verb is…',['linking','action','a noun','a pronoun'],'Grandpa IS sick, so felt is linking here.'],
+ ['How many linking verbs are on the list you have to know?',['17','8','12','5'],'8 forms of be + become, became, seem, appear + look, feel, sound, smell, taste.'],
+ ['Which word is NOT a linking verb?',['jump','seem','became','appear'],'Jump is always an action.'],
+ ['Which sense verbs can also be linking verbs?',['look, feel, sound, smell, taste','run, jump, swim, throw','is, am, are','see, hear, touch'],'The 5 sense verbs are on the linking list.']]},
+
+{id:'compound',g:'Grammar',title:'Simple & compound sentences',c:'#ffb020',blurb:'FANBOYS and the comma rule.',
+ learn:`<div class="rules">${rule('Simple sentence','One subject and one verb. It can have a compound subject or verb and still be simple.','Dad swam and played tennis with Mom. (one subject, two verbs = simple)')}${rule('Compound sentence','Two simple sentences joined by a <b>comma</b> and a <b>conjunction</b>. So it has two subjects and two verbs.','It started to rain<b>, and</b> we all went home.')}${rule('FANBOYS','The 7 coordinating conjunctions: <b>F</b>or, <b>A</b>nd, <b>N</b>or, <b>B</b>ut, <b>O</b>r, <b>Y</b>et, <b>S</b>o. The 3 most common: and, but, or.')}${rule('The cover test','Cover the conjunction. Is there a full sentence on BOTH sides? Then it’s compound and needs a comma.','Aaron and I gave Dad a shirt → “I gave Dad a shirt” only on one side = simple.')}</div>`,
+ cards:[['FANBOYS stands for…','For, And, Nor, But, Or, Yet, So'],['3 most common conjunctions','and, but, or'],['Compound sentence','Two simple sentences joined by a comma and a conjunction.'],['A sentence must have a…','Subject and a verb.'],['A compound sentence has two ___ and two ___','Subjects and verbs.'],['“Dad ate lunch, and he took a nap.” Simple or compound?','Compound: “Dad ate lunch” + “he took a nap.”']],
+ quiz:[['“Dad swam and played tennis with Mom.”',['Simple','Compound','Fragment','Run-on'],'One subject (Dad) doing two things. Still simple.'],
+ ['“It started to rain, and we all went home.”',['Compound','Simple','Fragment','Run-on'],'Two full sentences joined with “, and.”'],
+ ['“Aaron and I gave Dad a shirt for his birthday.”',['Simple','Compound','Run-on','Fragment'],'Compound subject (Aaron and I), but only one sentence.'],
+ ['“Dad got a polka dot tie, but he returned it to the store.”',['Compound','Simple','Fragment','Run-on'],'Two complete sentences joined by “, but.”'],
+ ['Which sentence is compound AND punctuated correctly?',['I wanted pizza, but we had tacos.','I wanted pizza but, we had tacos.','I wanted pizza, we had tacos.','I wanted, pizza but we had tacos.'],'The comma goes BEFORE the conjunction.'],
+ ['What does the Y in FANBOYS stand for?',['yet','you','yes','yell'],'For, And, Nor, But, Or, Yet, So.'],
+ ['Which is NOT a FANBOYS conjunction?',['because','nor','so','for'],'Because is a different kind of conjunction.'],
+ ['A compound sentence joins two simple sentences with…',['a comma and a conjunction','only a comma','only a period','an apostrophe'],'Comma + FANBOYS word.']]},
+
+{id:'runons',g:'Grammar',title:'Fragments & run-ons',c:'#21b36b',blurb:'Complete sentence, fragment or run-on, and 3 ways to fix it.',
+ learn:`<div class="rules">${rule('Complete sentence (S)','Has a subject, a verb and a complete thought.','The machine is running.')}${rule('Fragment (F)','Missing a subject, a verb, or a complete thought.','Knowing what I do. · The extremely long wire that was draped across the street.')}${rule('Run-on (RO)','Two sentences smashed together with no correct punctuation.','The lightning struck the tree my little brother was scared.')}</div>
+ <div class="viz"><b>3 ways to fix a run-on</b><div class="rules" style="margin-top:10px">${rule('1. Period','Make two sentences.','The lightning struck the tree<b>.</b> My little brother was scared.')}${rule('2. Semicolon','Join the two with ;','The lightning struck the tree<b>;</b> my little brother was scared.')}${rule('3. Comma + conjunction','Use a FANBOYS word.','The lightning struck the tree<b>, so</b> my little brother was scared.')}</div></div>`,
+ cards:[['3 ways to fix a run-on','1. Period  2. Semicolon  3. Comma + conjunction'],['Fragment','A group of words missing a subject, a verb or a complete thought.'],['Run-on','Two or more sentences joined without correct punctuation.'],['“Knowing what I do.” S, F or RO?','Fragment: no subject doing anything, not a complete thought.'],['“The palm trees bent in the wind their leaves touched the ground.” S, F or RO?','Run-on. Fix: …the wind, and their leaves touched the ground.'],['“Our friends can go with us.” S, F or RO?','Complete sentence.']],
+ quiz:[['“The machine is running.”',['Complete sentence','Fragment','Run-on','Question'],'Subject (machine), verb (is running), complete thought.'],
+ ['“Knowing what I do.”',['Fragment','Complete sentence','Run-on','Compound sentence'],'Not a complete thought: who is knowing?'],
+ ['“The extremely long electrical wire that was draped across the street.”',['Fragment','Complete sentence','Run-on','Compound sentence'],'It tells about a wire, but never says what the wire did.'],
+ ['“The lightning struck the tree my little brother was scared.”',['Run-on','Fragment','Complete sentence','Simple sentence'],'Two sentences with no punctuation between.'],
+ ['Which correctly fixes: “We missed the bus we were late.”',['We missed the bus; we were late.','We missed the bus, we were late.','We missed, the bus we were late.','We missed the bus we, were late.'],'A semicolon can join two related sentences. A comma alone can’t.'],
+ ['Which is NOT a way to fix a run-on?',['Add a comma only','Add a period','Add a semicolon','Add a comma and a conjunction'],'A comma by itself makes a “comma splice,” which is still wrong.'],
+ ['“Running down the hallway after lunch.”',['Fragment','Complete sentence','Run-on','Compound sentence'],'Who is running? No subject and no complete thought.'],
+ ['“The dog barked, so the cat ran up the tree.”',['Complete sentence','Run-on','Fragment','Not a sentence'],'Correctly joined with “, so.”']]},
+
+{id:'caps',g:'Grammar',title:'Capitalization',c:'#2bb3ff',blurb:'Proper nouns, plus a tap-to-fix proofreading game.',fix:1,
+ learn:`<div class="rules">${rule('First word','Always capitalize the first word of a sentence, and the word I.')}${rule('Names & initials','People and their initials.','Elvis Presley, Buddy Holly, I. M. Pei')}${rule('Places','Cities, states, countries, lakes, rivers.','Cleveland, Ohio · Lake Erie · Paris, France')}${rule('Buildings & groups','Specific buildings, museums and organizations.','the Rock and Roll Hall of Fame · the Louvre Museum')}${rule('Titles & nicknames','Book titles and special titles.','Refugee · the King of Rock and Roll · the King of Pop')}${rule('Days, months, holidays','But NOT seasons.','Monday, January, Thanksgiving · summer, fall')}</div>
+ <div class="viz"><b>Proofreading mark</b><p style="margin:6px 0 0;font-size:20px">Three lines under a letter (≡) means “make this a capital.” In the <b>Fix it</b> tab, tap each word that needs a capital.</p></div>`,
+ fixes:['Early rock and roll musicians such as Elvis Presley and Buddy Holly became international stars.','Cleveland, Ohio is on the shores of Lake Erie.','The Rock and Roll Hall of Fame is located there.','The Hall of Fame was designed by world-famous architect I. M. Pei, who also designed the Louvre Museum in Paris, France.','Elvis Presley is known as the King of Rock and Roll, but Michael Jackson is known as the King of Pop.','On Monday my aunt and I flew to Chicago, Illinois.','We read Refugee by Alan Gratz in January.','Every summer we camp near the Mississippi River.','Percy Jackson lives in New York City with his mom.','My favorite holiday is Thanksgiving, but my sister likes Halloween.','In the fall, Mr. Lopez took our class to Washington, D.C.','Annabeth and Grover traveled across the United States with Percy.'],
+ cards:[['Proofreading mark for “capitalize”','Three lines under the letter (≡).'],['Capitalize seasons?','No. summer, fall, winter, spring stay lowercase (unless they start a sentence).'],['Capitalize “Lake Erie”?','Yes, both words. It’s the name of a specific lake.'],['“the king of rock and roll” fixed','the King of Rock and Roll (a special title/nickname).']],
+ quiz:[['Which is capitalized correctly?',['Cleveland, Ohio','cleveland, Ohio','Cleveland, ohio','cleveland, ohio'],'City and state are both proper nouns.'],
+ ['Which is capitalized correctly?',['We swim every summer in Lake Erie.','We swim every Summer in lake erie.','we swim every summer in Lake Erie.','We swim every Summer in Lake Erie.'],'Seasons stay lowercase; the lake’s name is capitalized.'],
+ ['Which should be capitalized?',['the louvre museum','a big museum','the museum downtown','my favorite museum'],'Only a specific museum’s name is a proper noun: the Louvre Museum.'],
+ ['Which is capitalized correctly?',['architect I. M. Pei','Architect i. m. pei','architect i. m. Pei','Architect I. m. Pei'],'Initials and names are capitalized. “architect” is a regular noun here.'],
+ ['Which word should be capitalized?',['thanksgiving','autumn','holiday','dinner'],'Holidays are proper nouns.']]},
+
+{id:'plot',g:'Reading & writing',title:'Plot diagram',c:'#ff6f9f',blurb:'The 5 parts of the story mountain.',
+ learn:`<div class="viz"><svg viewBox="0 0 700 250" role="img" aria-label="Plot mountain"><path d="M30 210L230 160L350 40L470 160L670 190" fill="none" stroke="var(--c)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${[[30,210,'1. Exposition','start',0,30],[230,160,'2. Rising action','middle',-30,40],[350,40,'3. Climax','middle',0,-16],[470,160,'4. Falling action','middle',40,40],[670,190,'5. Resolution','end',0,36]].map(([x,y,t,a,dx,dy])=>`<circle cx="${x}" cy="${y}" r="10" fill="#ffc83d" stroke="var(--c)" stroke-width="4"/><text x="${x+dx}" y="${y+dy}" font-size="20" font-weight="800" fill="currentColor" text-anchor="${a}" font-family="Lexend,sans-serif">${t}</text>`).join('')}</svg></div>
+ <div class="rules" style="margin-top:14px">${rule('1. Exposition','The beginning: meet the characters, setting and background.','Three little pigs leave home to build their own houses.')}${rule('2. Rising action','The conflict starts and builds. Most of the story happens here.','The wolf blows down the straw house, then the stick house.')}${rule('3. Climax','The turning point: the most exciting, tense moment.','The wolf tries to blow down the brick house and climbs down the chimney.')}${rule('4. Falling action','What happens right after the climax as things wind down.','The wolf lands in the hot pot and runs away.')}${rule('5. Resolution (denouement)','The conflict is solved and the story ends.','The pigs live safely in the brick house.')}</div>`,
+ cards:[['5 parts of a plot, in order','Exposition, rising action, climax, falling action, resolution'],['Exposition','Introduces characters, setting and background.'],['Rising action','The conflict builds; most events happen here.'],['Climax','The turning point and most exciting moment.'],['Falling action','Events right after the climax.'],['Resolution (denouement)','The conflict is solved; the ending.'],['What shape is a plot diagram?','A mountain.']],
+ quiz:[['Where do you first meet the characters and setting?',['Exposition','Climax','Falling action','Resolution'],'Exposition is the introduction.'],
+ ['The most exciting, tense turning point is the…',['Climax','Rising action','Exposition','Resolution'],'Climax = top of the mountain.'],
+ ['Another word for the resolution is…',['denouement','exposition','conflict','theme'],'Denouement (day-noo-MON) is the wrap-up.'],
+ ['Which part has the most events as the conflict builds?',['Rising action','Falling action','Resolution','Exposition'],'Rising action climbs up the mountain.'],
+ ['In “The Three Little Pigs,” the wolf blowing down the straw house is part of the…',['Rising action','Exposition','Resolution','Falling action'],'It builds the conflict before the big moment.'],
+ ['What comes right after the climax?',['Falling action','Rising action','Exposition','Theme'],'Things start winding down.'],
+ ['Which order is correct?',['Exposition, rising action, climax, falling action, resolution','Climax, exposition, rising action, resolution, falling action','Rising action, exposition, climax, resolution, falling action','Exposition, climax, rising action, falling action, resolution'],'Climb up, peak, come down.']]},
+
+{id:'story',g:'Reading & writing',title:'Story elements',c:'#6a3df0',blurb:'Conflict, theme, characters, point of view and setting.',
+ learn:`<div class="rules">${rule('4 types of conflict','Character vs. character · Character vs. nature · Character vs. society · Character vs. self','Your packet says “man vs.” — same thing.')}${rule('Theme','The message or lesson the author wants the reader to get. Write it as a complete sentence with no character names or places, so it could fit another story.','Family gives people strength in hard times.')}${rule('Protagonist & antagonist','Protagonist: the main character. Antagonist: the character or force that works against the main character.')}${rule('Setting','Time AND place.')}</div>
+ <div class="viz"><b>Point of view</b><div class="rules" style="margin-top:10px">${rule('1st person','The narrator is a character in the story.','I, me, my, we')}${rule('2nd person','Talks to the reader. Used the least by authors.','you, your')}${rule('3rd person','An outside narrator tells the story.','he, she, they')}</div></div>`,
+ cards:[['4 types of conflict','Character vs. character, vs. nature, vs. society, vs. self'],['Theme','The message the author wants the reader to understand.'],['Protagonist','The main character.'],['Antagonist','The character or force against the main character.'],['Setting includes…','Time and place.'],['1st person POV pronouns','I, me, my (narrator is in the story)'],['Which POV is used the least?','2nd person (you, your)'],['3rd person POV pronouns','he, she, they (outside narrator)']],
+ quiz:[['A boy lost in a snowstorm struggles to survive. What conflict?',['Character vs. nature','Character vs. self','Character vs. society','Character vs. character'],'The storm is nature.'],
+ ['A girl can’t decide whether to tell the truth. What conflict?',['Character vs. self','Character vs. nature','Character vs. society','Character vs. character'],'The struggle is inside her own mind.'],
+ ['A family is forced to flee because of their government’s laws. What conflict?',['Character vs. society','Character vs. self','Character vs. nature','Character vs. technology'],'Laws and governments are “society.”'],
+ ['“I grabbed my backpack and ran.” What point of view?',['First person','Second person','Third person','No point of view'],'I and my = the narrator is in the story.'],
+ ['“She grabbed her backpack and ran.” What point of view?',['Third person','First person','Second person','No point of view'],'An outside narrator using she/her.'],
+ ['Which point of view is used the LEAST by authors?',['Second person','First person','Third person','They are used equally'],'Stories rarely talk to “you.”'],
+ ['Which is the best THEME statement?',['Never give up hope, even in the darkest times.','Percy goes to Camp Half-Blood.','Refugee is a great book.','Josef was from Germany.'],'A theme is a lesson, a full sentence, with no names or places.'],
+ ['The antagonist is…',['the character or force against the main character','always the main character','the narrator','the setting'],'Antagonist = opposition.'],
+ ['The setting of a story includes…',['time and place','characters and plot','theme and conflict','the author and title'],'When and where.']]},
+
+{id:'genres',g:'Reading & writing',title:'Genres',c:'#21b36b',blurb:'Historical, realistic, sci-fi, fantasy and nonfiction.',
+ learn:`<div class="rules">${rule('Historical fiction','Made-up characters in a REAL time or event from the past.','A made-up family on the Titanic in 1912.')}${rule('Realistic fiction','Made up, but could really happen today.','A boy learns about time management after missing a project.')}${rule('Science fiction','Based on science or technology, often in the future or space.','Robots, time machines, life on Mars.')}${rule('Fantasy','Magic, mythical creatures or things that can’t happen.','A boy whose father is a Greek god fights monsters.')}${rule('Nonfiction','All TRUE facts. Includes informational books.','A book of true facts about the Civil War.')}${rule('Biography vs. autobiography','Both are true life stories. AUTObiography is written by the person themself.','Rosa Parks wrote about her own life → autobiography.')}</div>`,
+ cards:[['Historical fiction','Fictional characters in a real past time or event.'],['Realistic fiction','Made-up story that could happen in real life today.'],['Science fiction','Story based on science/technology, often the future.'],['Fantasy','Story with magic or creatures that can’t exist.'],['Nonfiction','True facts and real events.'],['Autobiography','A true life story written by that person.'],['Biography','A true life story written by someone else.']],
+ quiz:[['Anna reads a book of all TRUE facts about the North and South in the Civil War.',['Nonfiction','Historical fiction','Realistic fiction','Science fiction'],'All true facts = nonfiction.'],
+ ['Ryan reads about the sinking of the Titanic in 1912, but the characters are made up.',['Historical fiction','Nonfiction','Fantasy','Science fiction'],'Real event + made-up characters.'],
+ ['Lucy reads about a fictional boy who learns a lesson about time management.',['Realistic fiction','Fantasy','Historical fiction','Nonfiction'],'Made up but could really happen.'],
+ ['Jackson reads about Rosa Parks’s life, written by Rosa Parks herself.',['Autobiography (nonfiction)','Biography','Historical fiction','Fantasy'],'Written by the person = autobiography.'],
+ ['Daniel reads about a boy whose father is a Greek god and who fights monsters at camp.',['Fantasy','Science fiction','Realistic fiction','Nonfiction'],'Gods and monsters = fantasy. That’s The Lightning Thief!'],
+ ['A story about kids living on a space station in the year 2300 is…',['Science fiction','Fantasy','Historical fiction','Realistic fiction'],'Future + technology.'],
+ ['What genre is Refugee?',['Historical fiction','Fantasy','Science fiction','Autobiography'],'Made-up kids in real historical events (Nazi Germany, Cuba 1994, Syria 2015).']]},
+
+{id:'figurative',g:'Reading & writing',title:'Figurative language',c:'#ffb020',blurb:'Simile, metaphor, personification, hyperbole, imagery.',
+ learn:`<div class="rules">${rule('Simile','Compares two things using <b>like</b> or <b>as</b>.','My backpack is as heavy as a horse.')}${rule('Metaphor','Compares two things WITHOUT like or as. Says one thing IS another.','The classroom was a zoo.')}${rule('Personification','Gives human traits to something that isn’t human.','The wind whispered through the trees.')}${rule('Hyperbole','A huge exaggeration.','I’m so hungry I could eat a horse.')}${rule('Imagery','Vivid details that use the 5 senses.','The crisp, golden apple crunched and squirted cold juice.')}</div>
+ <div class="viz"><b>Simile or metaphor?</b> Look for “like” or “as.” <p class="sub" style="margin-top:4px">“That tree looks older than dinosaurs” is really hyperbole (an exaggeration), not a metaphor. A metaphor would be “That tree is a dinosaur.”</p><p class="sub">You studied these with the short story “Eleven.”</p></div>`,
+ cards:[['Simile','Comparison using like or as.'],['Metaphor','Comparison without like or as: one thing IS another.'],['Personification','Giving human qualities to a nonliving thing.'],['Hyperbole','Extreme exaggeration.'],['Imagery','Vivid language that uses the 5 senses.'],['“Her smile was sunshine.”','Metaphor.'],['“The alarm clock screamed at me.”','Personification.']],
+ quiz:[['“He ran as fast as a cheetah.”',['Simile','Metaphor','Hyperbole','Personification'],'Uses “as” to compare.'],
+ ['“My brother is a couch potato.”',['Metaphor','Simile','Imagery','Personification'],'Says he IS a potato, no like/as.'],
+ ['“The leaves danced in the wind.”',['Personification','Simile','Hyperbole','Metaphor'],'Leaves can’t really dance.'],
+ ['“I have a million things to do today.”',['Hyperbole','Simile','Metaphor','Imagery'],'An exaggeration.'],
+ ['“The sizzling bacon filled the kitchen with a smoky, salty smell.”',['Imagery','Hyperbole','Metaphor','Personification'],'Sound and smell details.'],
+ ['“The snow was a white blanket on the town.”',['Metaphor','Simile','Hyperbole','Imagery'],'No like/as; snow IS a blanket.'],
+ ['“Her voice was like a bird’s song.”',['Simile','Metaphor','Personification','Hyperbole'],'Uses “like.”'],
+ ['“My phone died right when I needed it.”',['Personification','Simile','Imagery','Hyperbole'],'Phones don’t really die. Giving it a living trait.']]},
+
+{id:'writing',g:'Reading & writing',title:'Writing craft',c:'#ff5b3a',blurb:'Prewriting, organization, voice, leads and grammar.',
+ learn:`<div class="rules">${rule('Why prewrite?','To organize your thoughts and ideas before you start.')}${rule('Why organize?','So your message is clear and easy to follow.')}${rule('Voice','Your unique style and personality that makes your writing special.')}${rule('A good lead (hook)','Grabs the reader’s attention so they want to keep reading.')}${rule('Why grammar matters','So the reader can understand what you mean.')}</div>`,
+ cards:[['Why do authors prewrite?','To organize their thoughts.'],['Why do authors organize their writing?','So the message is clear.'],['Voice','A writer’s unique style and personality.'],['Why have a good lead?','To grab the reader’s attention.'],['Why does grammar matter?','So the reader understands.']],
+ quiz:[['Why do authors prewrite?',['To organize their thoughts','To check spelling','To pick a title','To make it longer'],'Prewriting = planning.'],
+ ['What does “voice” mean in writing?',['The writer’s unique style and personality','Reading out loud','Using dialogue','Writing in first person'],'Voice is what makes your writing sound like you.'],
+ ['A strong lead should…',['grab the reader’s attention','summarize the ending','list the characters','repeat the title'],'Hook the reader.'],
+ ['Why does grammar matter?',['So the reader understands','So it looks longer','So the teacher can grade fast','It doesn’t'],'Clear grammar = clear meaning.'],
+ ['Why do authors organize their writing?',['So their message is clear','So it rhymes','So it’s shorter','So it has more pages'],'Organized ideas are easier to follow.']]},
+
+{id:'refugee',g:'Novels',title:'Refugee',c:'#2bb3ff',blurb:'Alan Gratz’s novel: three kids, three escapes.',
+ learn:`<div class="rules">${rule('Author','Alan Gratz')}${rule('Josef','Fleeing Berlin, Germany (Nazi Germany, 1930s). His family escapes on a ship.')}${rule('Isabel','Fleeing Havana, Cuba (1994). Her family escapes on a homemade boat.')}${rule('Mahmoud','Fleeing Aleppo, Syria (2015). His family escapes the war on foot and by boat.')}${rule('Genre','Historical fiction: made-up characters in real events.')}${rule('Theme ideas','Write it as a complete sentence with no names or places.','Family gives people strength to survive the darkest times. · Never give up hope.')}</div>`,
+ cards:[['Author of Refugee','Alan Gratz'],['Josef is fleeing…','Berlin, Germany'],['Isabel is fleeing…','Havana, Cuba'],['Mahmoud is fleeing…','Aleppo, Syria'],['A theme for Refugee','Family gives people strength to survive hard times. (complete sentence, no names)']],
+ quiz:[['Who wrote Refugee?',['Alan Gratz','Rick Riordan','Sandra Cisneros','Roald Dahl'],'Rick Riordan wrote The Lightning Thief.'],
+ ['Which character is fleeing Germany?',['Josef','Isabel','Mahmoud','Percy'],'Josef is from Berlin.'],
+ ['Isabel is fleeing…',['Havana, Cuba','Aleppo, Syria','Berlin, Germany','Paris, France'],'Isabel is from Cuba.'],
+ ['Mahmoud is fleeing…',['Aleppo, Syria','Havana, Cuba','Berlin, Germany','Athens, Greece'],'Mahmoud is from Syria.'],
+ ['Which is written correctly as a theme statement?',['Through the darkest times, family is there for you.','Josef, Isabel and Mahmoud escape.','The book is set in Cuba.','Refugee by Alan Gratz.'],'A lesson, complete sentence, no names or places.'],
+ ['What genre is Refugee?',['Historical fiction','Fantasy','Science fiction','Biography'],'Fictional kids, real historical events.']]},
+
+{id:'lightning',g:'Novels',title:'The Lightning Thief',c:'#ffb020',blurb:'Percy’s quest, the Rule of 3 and character traits.',
+ learn:`<div class="rules">${rule('Author & genre','Rick Riordan. Fantasy, built on Greek mythology (gods, monsters, magic).')}${rule('Protagonist & setting','Percy Jackson. His home is in New York City.')}${rule('Antagonist','Luke stole the lightning bolt, but Kronos was behind the whole plot to start a war between the gods.')}${rule('Character traits','Internal traits = personality, not looks.','Percy: loyal, brave, caring, determined. Annabeth: intelligent, proud, determined. Ares: cruel, angry, bossy, sneaky.')}</div>
+ <div class="viz"><b>Percy’s journey</b><div class="rules" style="margin-top:10px">${[['Yancy Academy','Mrs. Dodds (a Fury) attacks Percy.'],['Outside camp','The Minotaur attacks Percy, Sally and Grover.'],['Camp Half-Blood','Percy meets Mr. D and Chiron. Clarisse bullies him. After Capture the Flag he is claimed by Poseidon.'],['Aunty Em’s Garden Gnome Emporium','Aunty Em is Medusa, turning people to stone. Percy cuts off her head.'],['St. Louis Arch','Echidna and the Chimera attack.'],['The diner','They meet Ares, who sends them to get his shield.'],['Lotus Hotel & Casino','Las Vegas. It’s magical: time passes and no one wants to leave.'],['The Underworld','Entrance in Los Angeles. Cerberus (3-headed dog) wants to play with a red ball.'],['Back home','Sally uses Medusa’s head to turn Gabe Ugliano to stone.']].map(([a,b])=>rule(a,b)).join('')}</div></div>
+ <div class="viz"><b>The Rule of 3</b><p style="margin:6px 0 0">The number 3 shows up again and again: 3 Fates, 3 Furies, the Big Three gods (Zeus, Poseidon, Hades), 3 heroes on the quest, 3 magic pearls, Cerberus’s 3 heads, the Chimera’s 3 body parts, Medusa and her 2 sisters, and the Underworld’s 3 parts.</p></div>`,
+ cards:[['Author of The Lightning Thief','Rick Riordan'],['Protagonist','Percy Jackson'],['Who attacked Percy at Yancy Academy?','Mrs. Dodds, who was a Fury.'],['What monster attacked outside camp?','The Minotaur.'],['Two adults Percy met at camp','Mr. D (Dionysus) and Chiron.'],['Who bullied Percy at camp?','Clarisse.'],['What happened after Capture the Flag?','Percy was claimed by Poseidon.'],['Who was Aunty Em?','Medusa.'],['Who stole the bolt?','Luke.'],['Who was behind the whole plot?','Kronos.'],['Rule of 3 examples','3 Fates, 3 Furies, Big Three gods, 3 pearls, Cerberus’s 3 heads, 3 quest members']],
+ quiz:[['Who is the protagonist?',['Percy Jackson','Luke','Grover','Ares'],'The story follows Percy.'],
+ ['Where is Percy’s home?',['New York City','Los Angeles','Las Vegas','St. Louis'],'He lives in New York City with his mom.'],
+ ['Who attacked Percy at Yancy Academy?',['Mrs. Dodds, a Fury','Medusa','The Minotaur','Clarisse'],'His math teacher was really a Fury.'],
+ ['What monster attacked Percy, Sally and Grover outside camp?',['The Minotaur','Cerberus','The Chimera','Medusa'],'The half-bull Minotaur.'],
+ ['Who bullied Percy on his first day at camp?',['Clarisse','Annabeth','Luke','Chiron'],'Clarisse is a daughter of Ares.'],
+ ['What happened at the end of Capture the Flag?',['Poseidon claimed Percy','Percy lost the game','Grover became a god','Luke left camp'],'Poseidon’s sign appeared over him.'],
+ ['Who was Aunty Em?',['Medusa','A Fury','Echidna','Athena'],'Her garden was full of stone statues.'],
+ ['Who did they meet at the St. Louis Arch?',['Echidna and the Chimera','Ares','Medusa','Hades'],'The Chimera attacked Percy.'],
+ ['What was special about the Lotus Hotel and Casino?',['It was magical and no one wanted to leave','It was the Underworld entrance','Ares lived there','It was in New York'],'Time slipped away while they played.'],
+ ['In what city was the entrance to the Underworld?',['Los Angeles','Las Vegas','Denver','New York City'],'The entrance is in L.A.'],
+ ['What is the 3-headed dog’s name?',['Cerberus','Chimera','Minotaur','Argus'],'And he wanted to play with a red ball!'],
+ ['Who actually stole the lightning bolt?',['Luke','Percy','Ares','Hades'],'Luke, a son of Hermes.'],
+ ['Who was behind the plot to start a war between the gods?',['Kronos','Zeus','Hades','Ares'],'Kronos, the Titan, was controlling things.'],
+ ['What happened to Gabe Ugliano?',['Sally turned him to stone with Medusa’s head','He went to camp','He joined the quest','He moved to Las Vegas'],'Percy sent Medusa’s head home.'],
+ ['What genre is The Lightning Thief?',['Fantasy','Historical fiction','Nonfiction','Realistic fiction'],'Greek gods, monsters and magic.'],
+ ['Which is an INTERNAL character trait?',['Loyal','Tall','Brown hair','Green eyes'],'Internal = personality, not looks.']]},
+
+{id:'test',g:'Test',title:'Practice test',c:'#6a3df0',blurb:'20 mixed questions from every topic.',mixed:1}
+];
+const ALLQ=TOPICS.filter(t=>t.quiz).flatMap(t=>t.quiz.map(q=>({q,from:t.title})));
+
+/* state */
+let prog={};try{prog=JSON.parse(localStorage.getItem('ela-v1'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('ela-v1',JSON.stringify(prog))}catch(e){}};
+let cur=null,tab='learn',fcI=0,fcOrder=[],qz=null,fxI=0,fxSel=new Set(),fxChecked=false;
+const app=$('#app');
+
+function home(){
+ cur=null;
+ const groups=[...new Set(TOPICS.map(t=>t.g))];
+ app.innerHTML=`<div class="wrap">${groups.map(g=>`<section class="sec"><h2>${g}</h2><div class="grid">${TOPICS.filter(t=>t.g===g).map(t=>{const b=prog[t.id]||0,st=Math.round(b/20);return `<a class="card" href="#${t.id}" style="--c:${t.c}"><div class="art">${ART[t.id]}</div><div class="t"><h3>${t.title}</h3><p>${t.blurb}</p><div class="stars">${[0,1,2,3,4].map(i=>star(i<st)).join('')}<span style="margin-left:6px">${b?`Best quiz ${b}%`:'No quiz yet'}</span></div></div></a>`}).join('')}</div></section>`).join('')}</div>`;
+}
+
+function open(t){
+ if(cur!==t){cur=t;tab=t.mixed?'quiz':'learn';fcI=0;fcOrder=t.cards?t.cards.map((_,i)=>i):[];qz=null;fxI=0;fxSel=new Set();fxChecked=false}
+ const tabs=[t.learn&&['learn','Notes'],t.cards&&['cards','Flashcards'],t.fix&&['fix','Fix it'],['quiz',t.mixed?'Test':'Quiz']].filter(Boolean);
+ app.innerHTML=`<div class="wrap" style="--c:${t.c}"><a class="back" href="#">← All ELA topics</a><div class="tb"><div class="art">${ART[t.id]}</div><div><h2>${t.title}</h2><p class="sub">${t.blurb}</p></div></div>
+ ${tabs.length>1?`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>`:'<div style="height:18px"></div>'}<div id="panel"></div></div>`;
+ panel();
+}
+
+function panel(){
+ const t=cur,el=$('#panel');
+ if(tab==='learn'){el.innerHTML=t.learn;return}
+ if(tab==='cards'){const [f,b]=t.cards[fcOrder[fcI]];
+  el.innerHTML=`<div class="fcw"><div class="meta"><span>Card <b>${fcI+1}</b> of ${t.cards.length}</span><span>Say the answer out loud, then tap the card</span></div><div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"><div class="fci"><div class="face front"><span class="small">${esc(t.title)}</span><h3>${f}</h3><span class="small">Tap to flip</span></div><div class="face back"><span class="small" style="color:var(--mute)">Answer</span><div>${b}</div></div></div></div><div class="row"><button id="fprev">← Back</button><button id="fnext" class="pri">Next →</button><button id="fshuf">Shuffle</button></div></div>`;return}
+ if(tab==='fix'){const s=t.fixes[fxI],ws=s.split(' ');
+  el.innerHTML=`<div class="qz"><div class="fx" id="fx"></div><div class="meta"><span>Sentence <b>${fxI+1}</b> of ${t.fixes.length}</span><span>Tap every word that needs a capital letter</span></div><div class="words">${ws.map((w,i)=>{const low=w.toLowerCase(),on=fxSel.has(i);let cls='w'+(on?' on':'');if(fxChecked){const need=w[0]!==w[0].toLowerCase();cls+=need&&on?' good':!need&&on?' bad':need?' missed':''}return `<button class="${cls}" data-w="${i}" ${fxChecked?'disabled':''}>${esc(on?low[0].toUpperCase()+low.slice(1):low)}</button>`}).join('')}</div><p id="fb" aria-live="polite"></p><div class="row">${fxChecked?`<button id="fxnext" class="pri">Next sentence</button>`:`<button id="fxchk" class="pri">Check</button>`}<button id="fxshow">Show answer</button></div></div>`;return}
+ // quiz
+ if(!qz)return quizStart(el);
+ if(qz.done)return quizEnd(el);
+ const {q,o,from}=qz.qs[qz.i];
+ el.innerHTML=`<div class="qz"><div class="fx" id="fx"></div><div class="meta"><span>Question <b>${qz.i+1}</b> of ${qz.qs.length}${from?` · ${esc(from)}`:''}</span><span>Score <b>${qz.score}</b></span></div><div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="q">${esc(q[0])}</div><div class="opts">${o.map((x,j)=>`<button class="opt" data-o="${j}"><b>${'ABCD'[j]}</b><span>${esc(x.t)}</span></button>`).join('')}</div><div id="qfb"></div></div>`;
+}
+function quizStart(el){const t=cur,n=t.mixed?20:t.quiz.length;
+ el.innerHTML=`<div class="qz"><div class="q">${t.mixed?'20 random questions from every ELA topic, like the real exam.':`${n} questions on ${esc(t.title.toLowerCase())}. Wrong answers explain why.`}</div><button id="qgo" class="pri">Start ${t.mixed?'test':'quiz'}</button>${prog[t.id]?`<p class="sub">Your best so far: ${prog[t.id]}%</p>`:''}</div>`}
+function mk(list){return list.map(x=>({q:x.q,from:x.from,o:shuf(x.q[1].map((t,i)=>({t,ok:!i})))}))}
+function quizEnd(el){const t=qz.qs.length,p=Math.round(qz.score/t*100);
+ el.innerHTML=`<div class="qz"><div class="fx" id="fx"></div><div class="q">${p}%: ${qz.score} out of ${t}</div><p>${p>=90?'Excellent! You’re ready for this part.':p>=70?'Good job. Look over the ones you missed below.':'Keep going. Read the notes and flip the flashcards, then try again.'}</p><div class="row"><button id="qagain" class="pri">New ${cur.mixed?'test':'quiz'}</button>${qz.miss.length?`<button id="qretry">Retry the ${qz.miss.length} I missed</button>`:''}</div><div class="miss">${qz.miss.map(x=>`<div>${esc(x.q[0])}<small>${esc(x.q[1][0])}</small></div>`).join('')}</div></div>`;
+ if(p>=80)burst()}
+
+function burst(){const fx=$('#fx');if(!fx||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#ffc83d','#ff5b3a','#6a3df0','#21b36b','#ff6f9f','#2bb3ff'];
+ fx.innerHTML=Array.from({length:22},()=>`<i style="background:${pick(cs)};--x:${rnd(-260,260)}px;--y:${rnd(-180,120)}px"></i>`).join('');setTimeout(()=>{fx.innerHTML=''},950)}
+
+function flip(){const f=$('#fc');if(f)f.classList.toggle('flip')}
+function move(d){const n=cur.cards.length;fcI=(fcI+d+n)%n;panel()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,#fc');if(!b||!cur)return;const id=b.id;
+ if(b.dataset.tab){tab=b.dataset.tab;open(cur);return}
+ if(id==='fc')return flip();
+ if(id==='fnext')return move(1);if(id==='fprev')return move(-1);
+ if(id==='fshuf'){fcOrder=shuf(fcOrder);fcI=0;return panel()}
+ if(b.dataset.w){const i=+b.dataset.w;fxSel.has(i)?fxSel.delete(i):fxSel.add(i);return panel()}
+ if(id==='fxchk'||id==='fxshow'){const ws=cur.fixes[fxI].split(' '),need=ws.map((w,i)=>w[0]!==w[0].toLowerCase()?i:-1).filter(i=>i>=0);
+  if(id==='fxshow')fxSel=new Set(need);
+  const ok=need.every(i=>fxSel.has(i))&&[...fxSel].every(i=>need.includes(i));fxChecked=true;panel();
+  const fb=$('#fb');if(id==='fxshow'){fb.className='';fb.textContent='Here are the capitals. Read why each one is a proper noun.'}else if(ok){fb.className='ok';fb.textContent='Perfect proofreading!';burst()}else{fb.className='no';fb.textContent='Green = right. Red = shouldn’t be capital. Dashed = you missed it.'}return}
+ if(id==='fxnext'){fxI=(fxI+1)%cur.fixes.length;fxSel=new Set();fxChecked=false;return panel()}
+ if(id==='qgo'||id==='qagain'){const L=cur.mixed?shuf(ALLQ).slice(0,20):shuf(cur.quiz.map(q=>({q})));qz={qs:mk(L),i:0,score:0,miss:[],ans:false};return panel()}
+ if(id==='qretry'){qz={qs:mk(shuf(qz.miss)),i:0,score:0,miss:[],ans:false,retry:1};return panel()}
+ if(b.dataset.o&&qz&&!qz.ans){qz.ans=true;const j=+b.dataset.o,it=qz.qs[qz.i],ok=it.o[j].ok;if(ok)qz.score++;else qz.miss.push(it);
+  document.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(it.o[k].ok)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+  $('#qfb').innerHTML=`<div class="why"><b style="color:var(${ok?'--ok':'--bad'})">${ok?pick(['Correct!','Nailed it!','Yes!']):'Not quite.'}</b> ${esc(it.q[2])}</div><div class="row" style="margin-top:12px"><button id="qnext" class="pri">${qz.i+1<qz.qs.length?'Next question':'See my score'}</button></div>`;
+  if(ok)burst();$('#qnext').focus({preventScroll:true});return}
+ if(id==='qnext'){qz.ans=false;qz.i++;if(qz.i>=qz.qs.length){qz.done=true;if(!qz.retry){const p=Math.round(qz.score/qz.qs.length*100);if(p>(prog[cur.id]||0)){prog[cur.id]=p;save()}}}return panel()}
+});
+document.addEventListener('keydown',e=>{if(!cur||tab!=='cards'||e.target.tagName==='BUTTON'&&e.key===' ')return;if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+
+function route(){const t=TOPICS.find(x=>x.id===location.hash.slice(1));$('#crumb').textContent=t?t.title:'';$('#crumbsep').hidden=!t;document.title=t?t.title+' · ELA semester review':'ELA semester review';if(t)open(t);else home();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+const tt=$('#totop');addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>600),{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+}
+</script>
+</body>
+</html>
